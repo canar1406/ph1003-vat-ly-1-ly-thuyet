@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Lý Thuyết Vật Lý 1 (170 Câu) — PH1003 | Heavietnam</title>
+  <meta name="description" content="Hệ thống ôn tập &amp; thi thử trắc nghiệm lý thuyết Vật lý 1 (PH1003 — ĐHBK TP.HCM): 170 câu hỏi Chương 4 đến Chương 8, 44 hình SVG sắc nét, giải thích 3 tầng, 34 bẫy L.O.1, 100% offline KaTeX." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("vl1_ph1003_theme_v2");
+        if (saved === "light") {
+          document.documentElement.classList.remove("dark");
+        } else {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {
+        document.documentElement.classList.add("dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Sticky Gradient Header -->
+    <header class="site-header" role="banner">
+      <div class="header-container">
+        <button type="button" id="brand-home-btn" class="brand-area" title="Về tab Luyện tập">
+          <span class="brand-logo" aria-hidden="true">VL1</span>
+          <span class="brand-info">
+            <span class="brand-title">Ôn Tập Lý Thuyết Vật Lý 1 (170 Câu)</span>
+            <span class="brand-subtitle">PH1003 · Chương 4–8 · ĐH Bách Khoa TP.HCM · Heavietnam</span>
+          </span>
+        </button>
+
+        <div class="header-right">
+          <nav class="tab-switcher" role="tablist" aria-label="Chế độ học tập">
+            <button type="button" id="tab-btn-practice" class="tab-pill is-active" data-tab="practice" role="tab" aria-selected="true">
+              Luyện tập<span class="hide-xs"> (170 câu)</span>
+            </button>
+            <button type="button" id="tab-btn-exam" class="tab-pill" data-tab="exam" role="tab" aria-selected="false">
+              Thi thử<span class="hide-xs"> (25 phút)</span>
+            </button>
+            <button type="button" id="tab-btn-browse" class="tab-pill" data-tab="browse" role="tab" aria-selected="false">
+              Tra cứu<span class="hide-xs"> &amp; Ôn nhanh</span>
+            </button>
+          </nav>
+
+          <div class="header-tools">
+            <button type="button" id="quickref-toggle-btn" class="header-btn" title="Mở ngăn tra cứu Quy ước PH1003, 34 Bẫy L.O.1 và Công thức lõi">
+              <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>34 Bẫy</span>
+            </button>
+            <button type="button" id="theme-toggle-btn" class="header-btn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Chuyển chế độ Sáng / Tối">
+              <span id="theme-toggle-icon" class="ico-slot" aria-hidden="true"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+              <span id="theme-toggle-label">Nền sáng</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main-content" class="main-container" role="main">
+      <noscript>
+        <div class="card empty-box">
+          <h2>Vui lòng bật JavaScript</h2>
+          <p>Ứng dụng ôn tập lý thuyết Vật lý 1 (PH1003) cần JavaScript để nạp 170 câu hỏi và hiển thị công thức KaTeX offline.</p>
+        </div>
+      </noscript>
+
+      <!-- ================================================================
+           TAB 1: LUYỆN TẬP (170 CÂU)
+           ================================================================ -->
+      <section id="panel-practice" class="tab-panel" aria-label="Chế độ Luyện tập">
+        <!-- Top Summary Banner -->
+        <div id="practice-banner" class="card banner-card">
+          <div class="banner-grid">
+            <div class="stat-tile stat-done">
+              <div class="stat-label">Đã làm</div>
+              <div class="stat-value">
+                <span id="stat-done-count">0</span><span class="stat-total" id="stat-total-count">/170</span>
+              </div>
+            </div>
+            <div class="stat-tile stat-correct">
+              <div class="stat-label">Trả lời đúng</div>
+              <div class="stat-value" id="stat-correct-count">0</div>
+            </div>
+            <div class="stat-tile stat-wrong">
+              <div class="stat-label">Trả lời sai</div>
+              <div class="stat-value" id="stat-wrong-count">0</div>
+            </div>
+            <div class="stat-tile stat-marked">
+              <div class="stat-label">Đánh dấu xem lại</div>
+              <div class="stat-value" id="stat-marked-count">0</div>
+            </div>
+            <div class="banner-actions">
+              <button type="button" id="btn-practice-reset" class="banner-btn banner-btn-rose">
+                <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Làm lại từ đầu</span>
+              </button>
+              <button type="button" id="btn-practice-shuffle" class="banner-btn banner-btn-indigo">
+                <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+                <span id="shuffle-btn-label">Trộn thứ tự câu</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Tiến độ hoàn thành bộ đề</span>
+              <span id="progress-percent" class="progress-pct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+              <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Workspace -->
+        <div class="practice-layout">
+          <!-- Left Column -->
+          <div class="practice-main">
+            <!-- Filter Bar -->
+            <div class="card filter-bar">
+              <div class="filter-controls">
+                <label class="filter-label" for="practice-chapter-select">Chuyên đề:</label>
+                <select id="practice-chapter-select" class="ui-select" aria-label="Lọc theo chương">
+                  <option value="all">Tất cả 5 Chương (170 câu)</option>
+                  <option value="4">Chương 4: Chất khí (25)</option>
+                  <option value="5">Chương 5: NĐLH (40)</option>
+                  <option value="6">Chương 6: Điện trường (35)</option>
+                  <option value="7">Chương 7: Vật dẫn – Tụ (30)</option>
+                  <option value="8">Chương 8: Từ trường &amp; Hall (40)</option>
+                </select>
+
+                <select id="practice-status-select" class="ui-select" aria-label="Lọc theo trạng thái và dạng câu hỏi">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="unanswered">Chưa làm</option>
+                  <option value="wrong">Câu làm sai</option>
+                  <option value="correct">Câu làm đúng</option>
+                  <option value="marked">Đã đánh dấu</option>
+                  <option value="trap">Chỉ câu Bẫy / Boss</option>
+                  <option value="svg">Chỉ câu có hình vẽ SVG</option>
+                  <option value="qtype:concept_tf">Phát biểu Đúng / Sai</option>
+                  <option value="qtype:qualitative">Suy luận Định tính</option>
+                  <option value="qtype:formula_id">Nhận diện Công thức</option>
+                  <option value="qtype:graph_dir">Đồ thị &amp; Quy tắc Chiều</option>
+                </select>
+              </div>
+
+              <label class="check-pill" for="practice-instant-check">
+                <input type="checkbox" id="practice-instant-check" checked />
+                <span>Chấm đáp án ngay</span>
+              </label>
+            </div>
+
+            <!-- Active Question Card -->
+            <article id="practice-card" class="card question-card" aria-live="polite">
+              <!-- Rendered dynamically by app.js -->
+            </article>
+
+            <!-- Keyboard Shortcut Tip -->
+            <div class="shortcut-tip">
+              <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+              <span>Phím tắt: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án, <kbd>←</kbd><kbd>→</kbd> chuyển câu, <kbd>F</kbd> đánh dấu.</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Sticky Question Navigator -->
+          <aside class="practice-sidebar" aria-label="Bảng danh sách câu hỏi">
+            <div class="card nav-card">
+              <div class="nav-card-head">
+                <h2>Bảng danh sách câu hỏi</h2>
+                <span id="nav-filtered-count" class="nav-count-text">170 câu</span>
+              </div>
+
+              <div class="nav-legend">
+                <span class="legend-chip"><span class="dot dot-correct"></span>Đúng</span>
+                <span class="legend-chip"><span class="dot dot-wrong"></span>Sai</span>
+                <span class="legend-chip"><span class="dot dot-unanswered"></span>Chưa làm</span>
+                <span class="legend-chip"><span class="dot dot-marked"></span>Đánh dấu</span>
+              </div>
+
+              <div id="practice-grid" class="q-grid" role="navigation" aria-label="Danh sách số thứ tự câu hỏi">
+                <!-- Grid buttons rendered by app.js -->
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: THI THỬ (25 PHÚT)
+           ================================================================ -->
+      <section id="panel-exam" class="tab-panel hidden" aria-label="Chế độ Thi thử">
+        <!-- Exam Intro Card -->
+        <div id="exam-intro" class="card exam-intro-card">
+          <div class="exam-icon-wrap" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 2.5"></path>
+              <path d="M9 2h6"></path>
+              <path d="M12 2v3"></path>
+              <path d="M18.5 6.5l1.5-1.5"></path>
+            </svg>
+          </div>
+
+          <h1 class="exam-intro-title">Thi Thử Trắc Nghiệm Lý Thuyết Vật Lý 1</h1>
+          <p class="exam-intro-sub">Mô phỏng cấu trúc đề thi cuối kỳ chuẩn PH1003 — ĐH Bách Khoa TP.HCM (Ch. 4 &rarr; Ch. 8)</p>
+
+          <div class="exam-summary-box">
+            <div class="exam-sum-item">
+              <div class="exam-sum-label">Số lượng câu hỏi</div>
+              <div class="exam-sum-val" id="exam-summary-count">20 câu phân tầng</div>
+            </div>
+            <div class="exam-sum-item">
+              <div class="exam-sum-label">Thời gian làm bài</div>
+              <div class="exam-sum-val" id="exam-summary-time">25 phút</div>
+            </div>
+            <div class="exam-sum-item">
+              <div class="exam-sum-label">Điểm đạt yêu cầu</div>
+              <div class="exam-sum-val is-pass">&gt;= 5.0 / 10 điểm (50%)</div>
+            </div>
+          </div>
+
+          <div class="exam-preset-section">
+            <div class="exam-preset-label">Tuỳ chọn số câu thi thử:</div>
+            <div class="exam-preset-grid" role="radiogroup" aria-label="Chọn cỡ đề thi thử">
+              <button type="button" class="exam-preset-btn is-active" data-exam-preset="20">
+                20 câu (Chuẩn L.O.1 &bull; 25p)
+              </button>
+              <button type="button" class="exam-preset-btn" data-exam-preset="40">
+                40 câu (Tổng hợp &bull; 45p)
+              </button>
+              <button type="button" class="exam-preset-btn" data-exam-preset="60">
+                60 câu (Cày sâu &bull; 60p)
+              </button>
+            </div>
+            <p class="exam-preset-note" id="exam-preset-note">
+              Hệ thống bốc ngẫu nhiên phân tầng chuẩn đề thật: Ch.4 (2) &bull; Ch.5 (5) &bull; Ch.6 (4) &bull; Ch.7 (3) &bull; Ch.8 (6).
+            </p>
+          </div>
+
+          <div class="exam-shuffle-row">
+            <label class="check-pill" for="exam-shuffle-options">
+              <input type="checkbox" id="exam-shuffle-options" checked />
+              <span>Trộn thứ tự đáp án A–D (tự đồng bộ lời giải)</span>
+            </label>
+          </div>
+
+          <button type="button" id="btn-start-exam" class="btn-exam-start">
+            Bắt đầu làm bài thi &rarr;
+          </button>
+        </div>
+
+        <!-- Exam Workspace (Running / Graded) -->
+        <div id="exam-workspace" class="exam-workspace hidden">
+          <!-- Sticky Exam Top Bar -->
+          <div id="exam-topbar" class="card exam-topbar">
+            <div class="exam-topbar-left">
+              <div id="exam-timer-pill" class="exam-timer-pill">
+                <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span id="exam-timer-text">25:00</span>
+              </div>
+              <div class="exam-picked-counter">
+                Đã chọn: <strong id="exam-picked-num">0</strong>/<span id="exam-total-num">20</span> câu
+              </div>
+              <span id="exam-mode-tag" class="exam-mode-badge"></span>
+            </div>
+
+            <div class="exam-topbar-right">
+              <button type="button" id="btn-exam-submit" class="btn-exam-submit">
+                <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Nộp bài &amp; Chấm điểm</span>
+              </button>
+              <button type="button" id="btn-exam-cancel" class="btn-exam-cancel">
+                Huỷ đề
+              </button>
+            </div>
+          </div>
+
+          <!-- Graded Result Summary Box -->
+          <div id="exam-result-box" class="card exam-result-box hidden"></div>
+
+          <!-- Vertical Scrollable Question Cards -->
+          <div id="exam-questions-list" class="exam-questions-list"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: TRA CỨU & ÔN NHANH
+           ================================================================ -->
+      <section id="panel-browse" class="tab-panel hidden" aria-label="Chế độ Tra cứu và Ôn nhanh">
+        <!-- Toolbar Card -->
+        <div class="card browse-toolbar">
+          <div class="search-input-wrap">
+            <label class="sr-only" for="browse-search-input">Tìm kiếm câu hỏi</label>
+            <svg class="ui-ico search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="browse-search-input"
+              class="search-input"
+              placeholder="Tìm theo từ khóa, công thức hoặc chủ đề"
+              autocomplete="off"
+            />
+            <button type="button" id="browse-search-clear" class="search-clear-btn hidden" aria-label="Xóa từ khóa">
+              <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <select id="browse-chapter-select" class="ui-select" aria-label="Lọc chương tra cứu">
+            <option value="all">Tất cả 5 Chương (170 câu)</option>
+            <option value="4">Chương 4: Chất khí (25)</option>
+            <option value="5">Chương 5: NĐLH (40)</option>
+            <option value="6">Chương 6: Điện trường (35)</option>
+            <option value="7">Chương 7: Vật dẫn – Tụ (30)</option>
+            <option value="8">Chương 8: Từ trường &amp; Hall (40)</option>
+          </select>
+
+          <select id="browse-type-select" class="ui-select" aria-label="Lọc dạng câu hỏi tra cứu">
+            <option value="all">Tất cả dạng</option>
+            <option value="trap">Chỉ câu Bẫy</option>
+            <option value="svg">Chỉ câu có hình SVG</option>
+            <option value="qtype:concept_tf">Phát biểu Đúng/Sai</option>
+            <option value="qtype:qualitative">Suy luận Định tính</option>
+            <option value="qtype:formula_id">Nhận diện Công thức</option>
+            <option value="qtype:graph_dir">Đồ thị &amp; Quy tắc Chiều</option>
+          </select>
+
+          <label class="check-pill" for="browse-show-answers">
+            <input type="checkbox" id="browse-show-answers" checked />
+            <span>Hiện sẵn đáp án đúng</span>
+          </label>
+        </div>
+
+        <!-- Info Line -->
+        <div class="browse-meta-line">
+          <span id="browse-count-text">Đang hiển thị 170 / 170 câu hỏi</span>
+          <span class="browse-meta-hint">Bạn có thể bấm trực tiếp vào bất kỳ phương án nào để tự kiểm tra.</span>
+        </div>
+
+        <!-- Compact Cards List -->
+        <div id="browse-list" class="browse-list"></div>
+      </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <span><strong>PH1003 — Ôn Tập Lý Thuyết Vật Lý 1</strong> &bull; 170 câu hỏi Ch. 4 &rarr; Ch. 8 &bull; 44 hình SVG</span>
+        <span>Biên soạn bởi <strong>Heavietnam</strong> &bull; Hoạt động 100% Offline (KaTeX Local)</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Drawer: 34 Bẫy & Quy ước PH1003 -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="quickref-drawer" class="quickref-drawer" aria-label="Ngăn kéo Tra cứu 34 Bẫy và Quy ước PH1003" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">34 Bẫy L.O.1 &amp; Quy ước PH1003</h2>
+        <p class="drawer-subtitle">Quy ước dấu sống còn, quy tắc bàn tay và bảng đối chiếu công thức 5 chương</p>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Đóng ngăn tra cứu" title="Đóng (Esc)">
+        <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab is-active" data-drawer-tab="rules" role="tab">Quy ước &amp; Quy tắc chiều</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="traps34" role="tab">34 Bẫy L.O.1</button>
+      <button type="button" class="drawer-tab" data-drawer-tab="matrices" role="tab">Công thức &amp; So sánh</button>
+    </div>
+
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- Confirmation Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Xác nhận</h3>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Đóng hộp thoại">
+          <svg class="ui-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Offline KaTeX -->
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+
+  <!-- Data Banks (100% file:// friendly, zero CORS) -->
+  <script src="data/schema.js"></script>
+  <script src="data/ch4.js"></script>
+  <script src="data/ch5.js"></script>
+  <script src="data/ch6.js"></script>
+  <script src="data/ch7.js"></script>
+  <script src="data/ch8.js"></script>
+  <script src="data/cheatsheet_theory.js"></script>
+
+  <!-- App Controller -->
+  <script src="app.js"></script>
+</body>
+</html>
